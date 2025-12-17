@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+  </h1>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regalo Especial</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(-45deg, #f76b8a, #f7d799, #f9a8d4);
+  background-size: 400% 400%;
+  animation: fondo 12s ease infinite;
+  overflow: hidden;
+}
+
+@keyframes fondo {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.contenedor {
+  width: 92%;
+  max-width: 520px;
+  padding: 28px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  text-align: center;
+  z-index: 5;
+}
+
+h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 38px;
+  color: #f76b8a;
+  margin-bottom: 18px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #f76b8a, #f9a8d4);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#mensaje {
+  margin-top: 20px;
+  white-space: pre-line;
+  font-size: 15.5px;
+  color: #444;
+  min-height: 260px;
+}
+
+/* Lluvia */
+.caida {
+  position: absolute;
+  top: -30px;
+  animation: caer linear forwards;
+  pointer-events: none;
+}
+
+@keyframes caer {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Pantalla final */
+.final {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.5s ease;
+}
+
+.final.mostrar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.final-texto {
+  font-family: 'Dancing Script', cursive;
+  font-size: 64px;
+  color: #fff;
+  animation: latido 2.5s infinite;
+  text-align: center;
+}
+
+@keyframes latido {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@media (max-width: 480px) {
+  .final-texto {
+    font-size: 52px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+  <div id="bloqueo">
+    <h1>💌 Un Regalo</h1>
+    <input id="contrasena" type="text" placeholder="La contraseña viene del corazón">
+    <button onclick="verificarContrasena()">Desbloquear</button>
+  </div>
+
+  <div id="mensaje"></div>
+</div>
+
+<div class="final" id="final">
+  <div class="final-texto">Te quiero 💖</div>
+</div>
+
+<!-- 🎵 MÚSICA (FUNCIONAL) -->
+<audio id="musica" preload="auto" loop>
+  <source src="Laura Palmer.mp3" type="audio/mpeg">
+</audio>
+<script>
+const texto =
+"¡FELIZ 2 MESES, HERMANITA! ✨\n\n" +
+"Hola Lizyyy.\n\n" +
+"Este mensaje fue escrito con calma, con cariño y con esa sensación bonita que aparece cuando alguien realmente importa.\n\n" +
+"Tal vez dos meses no parezcan mucho en un calendario, pero para mí han sido suficientes para darme cuenta de algo muy claro: hay personas que llegan sin hacer ruido y, sin darse cuenta, se vuelven importantes.\n\n" +
+"Tú eres una de esas personas.\n\n" +
+"Te convertiste en esa hermanita que escucha, que acompaña, que aconseja y que logra que incluso un día normal se sienta distinto.\n\n" +
+"Gracias por la confianza, por las risas, por la paciencia y por la forma tan bonita que tienes de estar presente.\n\n" +
+"Eres una persona increíble, llena de luz, y como tu hermano, me siento muy afortunado de compartir este camino contigo.\n\n" +
+"Que vengan muchos momentos más, muchas charlas largas y muchos recuerdos lindos.\n\n" +
+"Recuerda siempre que aquí estoy para ti.\n\n" +
+"Este mensaje es el regalo.";
+
+let index = 0;
+
+function verificarContrasena() {
+  const valor = document.getElementById("contrasena").value
+    .toLowerCase()
+    .trim();
+
+  if (valor === "te quiero") {
+    document.getElementById("bloqueo").style.display = "none";
+
+    const musica = document.getElementById("musica");
+    musica.volume = 0.5;
+    musica.play();
+
+    escribir();
+    lluvia();
+  } else {
+    alert("Intenta otra vez 💗");
+  }
+}
+
+function escribir() {
+  if (index < texto.length) {
+    document.getElementById("mensaje").innerHTML += texto.charAt(index);
+    index++;
+    setTimeout(escribir, 55);
+  } else {
+    setTimeout(() => {
+      document.getElementById("final").classList.add("mostrar");
+    }, 15000);
+  }
+}
+
+function lluvia() {
+  setInterval(() => {
+    const e = document.createElement("div");
+    e.className = "caida";
+    e.innerHTML = Math.random() > 0.5 ? "💖" : "🌸";
+    e.style.left = Math.random() * window.innerWidth + "px";
+    e.style.fontSize = (18 + Math.random() * 14) + "px";
+    e.style.animationDuration = (6 + Math.random() * 5) + "s";
+    document.body.appendChild(e);
+    setTimeout(() => e.remove(), 12000);
+  }, 350);
+}
+</script>
+
+</body>
+</html
